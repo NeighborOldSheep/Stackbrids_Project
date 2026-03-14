@@ -1,0 +1,188 @@
+{
+  "invoice": {
+    "vendor_name": "ZENITH CATERING GROUP",
+    "invoice_number": "ZCG-5541",
+    "invoice_date": "10/28/2025",
+    "line_items": [
+      {
+        "description": "Corporate Lunch Buffet (45 ppl)",
+        "quantity": 45.0,
+        "unit_price": 18.0,
+        "line_total": 810.0
+      },
+      {
+        "description": "Beverage Package",
+        "quantity": 45.0,
+        "unit_price": 5.0,
+        "line_total": 225.0
+      },
+      {
+        "description": "Vegetarian Add-on",
+        "quantity": 12.0,
+        "unit_price": 4.5,
+        "line_total": 54.0
+      }
+    ],
+    "subtotal": 1089.0,
+    "tax": 0.0,
+    "shipping": 60.0,
+    "total": 1149.0,
+    "raw_notes": ""
+  },
+  "vendor_match": {
+    "matched_vendor": "Zenith Catering Group Inc",
+    "confidence": 91,
+    "method": "fuzzy (token_sort_ratio)",
+    "notes": "High-confidence fuzzy match: 'ZENITH CATERING GROUP' \u2192 'Zenith Catering Group Inc'"
+  },
+  "reconciliations": [
+    {
+      "description": "Corporate Lunch Buffet (45 ppl)",
+      "invoice_qty": 45.0,
+      "invoice_unit_price": 18.0,
+      "invoice_line_total": 810.0,
+      "contracted_rate": null,
+      "variance_pct": null,
+      "variance_flag": true,
+      "notes": "no contracted rate found for 'Corporate Lunch Buffet (45 ppl)' | NO CONTRACTED RATE \u2014 flagging for review"
+    },
+    {
+      "description": "Beverage Package",
+      "invoice_qty": 45.0,
+      "invoice_unit_price": 5.0,
+      "invoice_line_total": 225.0,
+      "contracted_rate": null,
+      "variance_pct": null,
+      "variance_flag": true,
+      "notes": "no contracted rate found for 'Beverage Package' | NO CONTRACTED RATE \u2014 flagging for review"
+    },
+    {
+      "description": "Vegetarian Add-on",
+      "invoice_qty": 12.0,
+      "invoice_unit_price": 4.5,
+      "invoice_line_total": 54.0,
+      "contracted_rate": null,
+      "variance_pct": null,
+      "variance_flag": true,
+      "notes": "no contracted rate found for 'Vegetarian Add-on' | NO CONTRACTED RATE \u2014 flagging for review"
+    }
+  ],
+  "math_issues": [],
+  "decision": {
+    "invoice_number": "ZCG-5541",
+    "vendor_name": "ZENITH CATERING GROUP",
+    "status": "FLAGGED",
+    "vendor_match_confidence": 91,
+    "variance_detected": true,
+    "flag_reasons": [
+      "Line item 'Corporate Lunch Buffet (45 ppl)': no contracted rate found for 'Corporate Lunch Buffet (45 ppl)' | NO CONTRACTED RATE \u2014 flagging for review",
+      "Line item 'Beverage Package': no contracted rate found for 'Beverage Package' | NO CONTRACTED RATE \u2014 flagging for review",
+      "Line item 'Vegetarian Add-on': no contracted rate found for 'Vegetarian Add-on' | NO CONTRACTED RATE \u2014 flagging for review"
+    ]
+  },
+  "clarifying_questions": [
+    "No contracted rates found for: 'Corporate Lunch Buffet (45 ppl)', 'Beverage Package', 'Vegetarian Add-on'. Are these new SKUs or should they be matched to existing items?"
+  ],
+  "audit_trail": [
+    {
+      "timestamp": "2026-03-13T23:00:35.098801",
+      "stage": "EXTRACT",
+      "message": "Starting extraction for invoice type: edge",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099044",
+      "stage": "EXTRACT",
+      "message": "Extracted 3 line items from ZENITH CATERING GROUP",
+      "details": {
+        "vendor": "ZENITH CATERING GROUP",
+        "invoice_number": "ZCG-5541",
+        "line_item_count": 3,
+        "total": 1149.0
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099050",
+      "stage": "MATCH",
+      "message": "Matching vendor 'ZENITH CATERING GROUP' against approved list",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099136",
+      "stage": "MATCH",
+      "message": "High-confidence fuzzy match: 'ZENITH CATERING GROUP' \u2192 'Zenith Catering Group Inc'",
+      "details": {
+        "matched_vendor": "Zenith Catering Group Inc",
+        "confidence": 91,
+        "method": "fuzzy (token_sort_ratio)"
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099140",
+      "stage": "RECONCILE",
+      "message": "Comparing line items against contracted rates",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099483",
+      "stage": "RECONCILE",
+      "message": "Item 'Corporate Lunch Buffet (45 ppl)': no contracted rate found for 'Corporate Lunch Buffet (45 ppl)' | NO CONTRACTED RATE \u2014 flagging for review",
+      "details": {
+        "invoice_price": 18.0,
+        "contracted_rate": null,
+        "variance_pct": null,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099487",
+      "stage": "RECONCILE",
+      "message": "Item 'Beverage Package': no contracted rate found for 'Beverage Package' | NO CONTRACTED RATE \u2014 flagging for review",
+      "details": {
+        "invoice_price": 5.0,
+        "contracted_rate": null,
+        "variance_pct": null,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099490",
+      "stage": "RECONCILE",
+      "message": "Item 'Vegetarian Add-on': no contracted rate found for 'Vegetarian Add-on' | NO CONTRACTED RATE \u2014 flagging for review",
+      "details": {
+        "invoice_price": 4.5,
+        "contracted_rate": null,
+        "variance_pct": null,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099496",
+      "stage": "VERIFY",
+      "message": "Invoice arithmetic verified \u2014 no discrepancies found",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099504",
+      "stage": "DECIDE",
+      "message": "Decision: FLAGGED",
+      "details": {
+        "flag_reasons": [
+          "Line item 'Corporate Lunch Buffet (45 ppl)': no contracted rate found for 'Corporate Lunch Buffet (45 ppl)' | NO CONTRACTED RATE \u2014 flagging for review",
+          "Line item 'Beverage Package': no contracted rate found for 'Beverage Package' | NO CONTRACTED RATE \u2014 flagging for review",
+          "Line item 'Vegetarian Add-on': no contracted rate found for 'Vegetarian Add-on' | NO CONTRACTED RATE \u2014 flagging for review"
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.099513",
+      "stage": "CLARIFY",
+      "message": "Generated 1 clarifying question(s)",
+      "details": {
+        "questions": [
+          "No contracted rates found for: 'Corporate Lunch Buffet (45 ppl)', 'Beverage Package', 'Vegetarian Add-on'. Are these new SKUs or should they be matched to existing items?"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "invoice": {
+    "vendor_name": "Bright Office LLC",
+    "invoice_number": "BO-8872",
+    "invoice_date": "11/15/2025",
+    "line_items": [
+      {
+        "description": "Standing Desk Rental - Nov",
+        "quantity": 1.0,
+        "unit_price": 150.0,
+        "line_total": 150.0
+      },
+      {
+        "description": "Ergonomic Chair Rental-Nov",
+        "quantity": 2.0,
+        "unit_price": 90.0,
+        "line_total": 180.0
+      },
+      {
+        "description": "Cable Mgmt Kit",
+        "quantity": 3.0,
+        "unit_price": 22.5,
+        "line_total": 67.5
+      }
+    ],
+    "subtotal": 397.5,
+    "tax": 32.81,
+    "shipping": 0.0,
+    "total": 430.31,
+    "raw_notes": "Some line items may include bundled services. Totals may include adjustments."
+  },
+  "vendor_match": {
+    "matched_vendor": "BrightOffice LLC",
+    "confidence": 73,
+    "method": "fuzzy (token_sort_ratio)",
+    "notes": "Low confidence (73%): 'Bright Office LLC' \u2249 any approved vendor. FLAGGED."
+  },
+  "reconciliations": [
+    {
+      "description": "Standing Desk Rental - Nov",
+      "invoice_qty": 1.0,
+      "invoice_unit_price": 150.0,
+      "invoice_line_total": 150.0,
+      "contracted_rate": 60.04,
+      "variance_pct": 149.83,
+      "variance_flag": true,
+      "notes": "vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Standing Desk Rental - Nov' \u2192 'Standing Desk Rental' (91%) | VARIANCE +149.83% exceeds \u00b110.0%"
+    },
+    {
+      "description": "Ergonomic Chair Rental-Nov",
+      "invoice_qty": 2.0,
+      "invoice_unit_price": 90.0,
+      "invoice_line_total": 180.0,
+      "contracted_rate": 39.43,
+      "variance_pct": 128.25,
+      "variance_flag": true,
+      "notes": "vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Ergonomic Chair Rental-Nov' \u2192 'Ergonomic Chair Rental' (92%) | VARIANCE +128.25% exceeds \u00b110.0%"
+    },
+    {
+      "description": "Cable Mgmt Kit",
+      "invoice_qty": 3.0,
+      "invoice_unit_price": 22.5,
+      "invoice_line_total": 67.5,
+      "contracted_rate": 81.275,
+      "variance_pct": -72.32,
+      "variance_flag": true,
+      "notes": "vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Cable Mgmt Kit' \u2192 'Cable Management Kit' (82%) | VARIANCE -72.32% exceeds \u00b110.0%"
+    }
+  ],
+  "math_issues": [],
+  "decision": {
+    "invoice_number": "BO-8872",
+    "vendor_name": "Bright Office LLC",
+    "status": "FLAGGED",
+    "vendor_match_confidence": 73,
+    "variance_detected": true,
+    "flag_reasons": [
+      "Vendor not matched (confidence: 73%)",
+      "Line item 'Standing Desk Rental - Nov': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Standing Desk Rental - Nov' \u2192 'Standing Desk Rental' (91%) | VARIANCE +149.83% exceeds \u00b110.0%",
+      "Line item 'Ergonomic Chair Rental-Nov': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Ergonomic Chair Rental-Nov' \u2192 'Ergonomic Chair Rental' (92%) | VARIANCE +128.25% exceeds \u00b110.0%",
+      "Line item 'Cable Mgmt Kit': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Cable Mgmt Kit' \u2192 'Cable Management Kit' (82%) | VARIANCE -72.32% exceeds \u00b110.0%",
+      "Invoice contains note: 'Some line items may include bundled services. Totals may include adjustments.' \u2014 may indicate adjustments"
+    ]
+  },
+  "clarifying_questions": [
+    "The invoice includes a note: 'Some line items may include bundled services. Totals may include adjustments.'. Should bundled services or adjustments be handled differently?"
+  ],
+  "audit_trail": [
+    {
+      "timestamp": "2026-03-13T23:00:35.096181",
+      "stage": "EXTRACT",
+      "message": "Starting extraction for invoice type: messy",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.096689",
+      "stage": "EXTRACT",
+      "message": "Extracted 3 line items from Bright Office LLC",
+      "details": {
+        "vendor": "Bright Office LLC",
+        "invoice_number": "BO-8872",
+        "line_item_count": 3,
+        "total": 430.31
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.096697",
+      "stage": "EXTRACT",
+      "message": "Invoice contains note: Some line items may include bundled services. Totals may include adjustments.",
+      "details": {
+        "assumption": "Notes may indicate bundled services or adjustments"
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.096700",
+      "stage": "MATCH",
+      "message": "Matching vendor 'Bright Office LLC' against approved list",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.096858",
+      "stage": "MATCH",
+      "message": "Low confidence (73%): 'Bright Office LLC' \u2249 any approved vendor. FLAGGED.",
+      "details": {
+        "matched_vendor": "BrightOffice LLC",
+        "confidence": 73,
+        "method": "fuzzy (token_sort_ratio)"
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.096862",
+      "stage": "RECONCILE",
+      "message": "Comparing line items against contracted rates",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.097263",
+      "stage": "RECONCILE",
+      "message": "Item 'Standing Desk Rental - Nov': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Standing Desk Rental - Nov' \u2192 'Standing Desk Rental' (91%) | VARIANCE +149.83% exceeds \u00b110.0%",
+      "details": {
+        "invoice_price": 150.0,
+        "contracted_rate": 60.04,
+        "variance_pct": 149.83,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.097268",
+      "stage": "RECONCILE",
+      "message": "Item 'Ergonomic Chair Rental-Nov': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Ergonomic Chair Rental-Nov' \u2192 'Ergonomic Chair Rental' (92%) | VARIANCE +128.25% exceeds \u00b110.0%",
+      "details": {
+        "invoice_price": 90.0,
+        "contracted_rate": 39.43,
+        "variance_pct": 128.25,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.097271",
+      "stage": "RECONCILE",
+      "message": "Item 'Cable Mgmt Kit': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Cable Mgmt Kit' \u2192 'Cable Management Kit' (82%) | VARIANCE -72.32% exceeds \u00b110.0%",
+      "details": {
+        "invoice_price": 22.5,
+        "contracted_rate": 81.275,
+        "variance_pct": -72.32,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.097280",
+      "stage": "VERIFY",
+      "message": "Invoice arithmetic verified \u2014 no discrepancies found",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.097290",
+      "stage": "DECIDE",
+      "message": "Decision: FLAGGED",
+      "details": {
+        "flag_reasons": [
+          "Vendor not matched (confidence: 73%)",
+          "Line item 'Standing Desk Rental - Nov': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Standing Desk Rental - Nov' \u2192 'Standing Desk Rental' (91%) | VARIANCE +149.83% exceeds \u00b110.0%",
+          "Line item 'Ergonomic Chair Rental-Nov': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Ergonomic Chair Rental-Nov' \u2192 'Ergonomic Chair Rental' (92%) | VARIANCE +128.25% exceeds \u00b110.0%",
+          "Line item 'Cable Mgmt Kit': vendor-specific rate for 'BrightOffice LLC' via fuzzy SKU match: 'Cable Mgmt Kit' \u2192 'Cable Management Kit' (82%) | VARIANCE -72.32% exceeds \u00b110.0%",
+          "Invoice contains note: 'Some line items may include bundled services. Totals may include adjustments.' \u2014 may indicate adjustments"
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.097296",
+      "stage": "CLARIFY",
+      "message": "Generated 1 clarifying question(s)",
+      "details": {
+        "questions": [
+          "The invoice includes a note: 'Some line items may include bundled services. Totals may include adjustments.'. Should bundled services or adjustments be handled differently?"
+        ]
+      }
+    }
+  ]
+}

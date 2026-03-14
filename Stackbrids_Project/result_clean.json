@@ -1,0 +1,176 @@
+{
+  "invoice": {
+    "vendor_name": "Acme Supplies Inc.",
+    "invoice_number": "INV-1001",
+    "invoice_date": "2025-11-02",
+    "line_items": [
+      {
+        "description": "A4 Paper Box",
+        "quantity": 20.0,
+        "unit_price": 25.0,
+        "line_total": 500.0
+      },
+      {
+        "description": "Printer Toner Model X",
+        "quantity": 5.0,
+        "unit_price": 120.0,
+        "line_total": 600.0
+      },
+      {
+        "description": "Staples Pack",
+        "quantity": 10.0,
+        "unit_price": 8.0,
+        "line_total": 80.0
+      }
+    ],
+    "subtotal": 1180.0,
+    "tax": 97.35,
+    "shipping": 25.0,
+    "total": 1302.35,
+    "raw_notes": ""
+  },
+  "vendor_match": {
+    "matched_vendor": "Acme Supplies Inc.",
+    "confidence": 100,
+    "method": "exact",
+    "notes": "Exact name match"
+  },
+  "reconciliations": [
+    {
+      "description": "A4 Paper Box",
+      "invoice_qty": 20.0,
+      "invoice_unit_price": 25.0,
+      "invoice_line_total": 500.0,
+      "contracted_rate": 84.99,
+      "variance_pct": -70.58,
+      "variance_flag": true,
+      "notes": "vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -70.58% exceeds \u00b110.0%"
+    },
+    {
+      "description": "Printer Toner Model X",
+      "invoice_qty": 5.0,
+      "invoice_unit_price": 120.0,
+      "invoice_line_total": 600.0,
+      "contracted_rate": 15.91,
+      "variance_pct": 654.24,
+      "variance_flag": true,
+      "notes": "vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE +654.24% exceeds \u00b110.0%"
+    },
+    {
+      "description": "Staples Pack",
+      "invoice_qty": 10.0,
+      "invoice_unit_price": 8.0,
+      "invoice_line_total": 80.0,
+      "contracted_rate": 75.39,
+      "variance_pct": -89.39,
+      "variance_flag": true,
+      "notes": "vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -89.39% exceeds \u00b110.0%"
+    }
+  ],
+  "math_issues": [],
+  "decision": {
+    "invoice_number": "INV-1001",
+    "vendor_name": "Acme Supplies Inc.",
+    "status": "FLAGGED",
+    "vendor_match_confidence": 100,
+    "variance_detected": true,
+    "flag_reasons": [
+      "Line item 'A4 Paper Box': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -70.58% exceeds \u00b110.0%",
+      "Line item 'Printer Toner Model X': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE +654.24% exceeds \u00b110.0%",
+      "Line item 'Staples Pack': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -89.39% exceeds \u00b110.0%"
+    ]
+  },
+  "clarifying_questions": [],
+  "audit_trail": [
+    {
+      "timestamp": "2026-03-13T23:00:35.094013",
+      "stage": "EXTRACT",
+      "message": "Starting extraction for invoice type: clean",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094905",
+      "stage": "EXTRACT",
+      "message": "Extracted 3 line items from Acme Supplies Inc.",
+      "details": {
+        "vendor": "Acme Supplies Inc.",
+        "invoice_number": "INV-1001",
+        "line_item_count": 3,
+        "total": 1302.35
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094915",
+      "stage": "MATCH",
+      "message": "Matching vendor 'Acme Supplies Inc.' against approved list",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094926",
+      "stage": "MATCH",
+      "message": "Exact name match",
+      "details": {
+        "matched_vendor": "Acme Supplies Inc.",
+        "confidence": 100,
+        "method": "exact"
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094929",
+      "stage": "RECONCILE",
+      "message": "Comparing line items against contracted rates",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094971",
+      "stage": "RECONCILE",
+      "message": "Item 'A4 Paper Box': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -70.58% exceeds \u00b110.0%",
+      "details": {
+        "invoice_price": 25.0,
+        "contracted_rate": 84.99,
+        "variance_pct": -70.58,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094975",
+      "stage": "RECONCILE",
+      "message": "Item 'Printer Toner Model X': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE +654.24% exceeds \u00b110.0%",
+      "details": {
+        "invoice_price": 120.0,
+        "contracted_rate": 15.91,
+        "variance_pct": 654.24,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094978",
+      "stage": "RECONCILE",
+      "message": "Item 'Staples Pack': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -89.39% exceeds \u00b110.0%",
+      "details": {
+        "invoice_price": 8.0,
+        "contracted_rate": 75.39,
+        "variance_pct": -89.39,
+        "flagged": true
+      }
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094986",
+      "stage": "VERIFY",
+      "message": "Invoice arithmetic verified \u2014 no discrepancies found",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-03-13T23:00:35.094999",
+      "stage": "DECIDE",
+      "message": "Decision: FLAGGED",
+      "details": {
+        "flag_reasons": [
+          "Line item 'A4 Paper Box': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -70.58% exceeds \u00b110.0%",
+          "Line item 'Printer Toner Model X': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE +654.24% exceeds \u00b110.0%",
+          "Line item 'Staples Pack': vendor-specific rate for 'Acme Supplies Inc.' | VARIANCE -89.39% exceeds \u00b110.0%"
+        ]
+      }
+    }
+  ]
+}
